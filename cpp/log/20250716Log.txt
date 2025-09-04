@@ -1,0 +1,56 @@
+10:18:03 YD API start
+10:18:03 version 1.501.24.0
+10:18:03 build time Feb 21 2025 12:48:00
+10:18:03 build version GCC 13.2.0
+10:18:53 YD API start
+10:18:53 version 1.501.24.0
+10:18:53 build time Feb 21 2025 12:48:00
+10:18:53 build version GCC 13.2.0
+10:36:04 YD API start
+10:36:04 version 1.501.24.0
+10:36:04 build time Feb 21 2025 12:48:00
+10:36:04 build version GCC 13.2.0
+10:37:24 TCP trading server 0 connected
+10:37:24 Client report error:empty hard disk serial:2@2025-07-16 10:37:24@172.18.0.1@172.17.0.1@02427DBF5F60@024241FAA5FE@hujz-zenb@5.15.@@1F8BFBFF000A06A4@
+10:37:24 start receiving UDP marketdata
+10:37:24 TCP MD server connected
+10:37:24 TCP trading server 0 connected
+10:37:24 Client report error:empty hard disk serial:2@2025-07-16 10:37:24@172.18.0.1@172.17.0.1@02427DBF5F60@024241FAA5FE@hujz-zenb@5.15.@@1F8BFBFF000A06A4@
+10:37:24 start receiving UDP marketdata
+10:37:24 TCP MD server connected
+10:39:27 YD API start
+10:39:27 version 1.501.24.0
+10:39:27 build time Feb 21 2025 12:48:00
+10:39:27 build version GCC 13.2.0
+10:39:27 TCP trading server 0 connected
+10:39:27 Client report error:empty hard disk serial:2@2025-07-16 10:39:27@172.18.0.1@172.17.0.1@02427DBF5F60@024241FAA5FE@hujz-zenb@5.15.@@1F8BFBFF000A06A4@
+10:39:27 start receiving UDP marketdata
+10:39:27 TCP MD server connected
+11:27:14 TCP MD server disconnected
+11:27:14 TCP trading server disconnected
+11:28:19 TCP trading server 0 connected
+11:28:19 TCP MD server connected
+11:28:19 Client report error:empty hard disk serial:2@2025-07-16 11:28:19@172.18.0.1@172.17.0.1@02427DBF5F60@024241FAA5FE@hujz-zenb@5.15.@@1F8BFBFF000A06A4@
+11:28:19 Server restarted, client system must restart
+11:56:23 YD API start
+11:56:23 version 1.501.24.0
+11:56:23 build time Feb 21 2025 12:48:00
+11:56:23 build version GCC 13.2.0
+11:56:23 TCP trading server 0 connected
+11:56:23 Client report error:empty hard disk serial:2@2025-07-16 11:56:23@172.18.0.1@172.17.0.1@02427DBF5F60@024241FAA5FE@hujz-zenb@5.15.@@1F8BFBFF000A06A4@
+11:58:16 YD API start
+11:58:16 version 1.501.24.0
+11:58:16 build time Feb 21 2025 12:48:00
+11:58:16 build version GCC 13.2.0
+11:58:16 TCP trading server 0 connected
+11:58:16 Client report error:empty hard disk serial:2@2025-07-16 11:58:16@172.18.0.1@172.17.0.1@02427DBF5F60@024241FAA5FE@hujz-zenb@5.15.@@1F8BFBFF000A06A4@
+11:58:16 start receiving UDP marketdata
+11:58:16 TCP MD server connected
+11:58:36 YD API start
+11:58:36 version 1.501.24.0
+11:58:36 build time Feb 21 2025 12:48:00
+11:58:36 build version GCC 13.2.0
+11:58:36 TCP trading server 0 connected
+11:58:36 Client report error:empty hard disk serial:2@2025-07-16 11:58:36@172.18.0.1@172.17.0.1@02427DBF5F60@024241FAA5FE@hujz-zenb@5.15.@@1F8BFBFF000A06A4@
+11:58:36 start receiving UDP marketdata
+11:58:36 TCP MD server connected

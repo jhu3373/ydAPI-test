@@ -1,0 +1,14 @@
+RecoverySiteCount=2
+TradingServerIP=192.168.15.47
+TradingServerPort=16040
+TradingServerIP2=192.168.15.48
+TradingServerPort2=16040
+
+TradingProtocol=TCP
+
+ConnectTCPMarketData=yes
+
+
+AppID=yd_client_1.0
+AuthCode=f893fd0f2a08c3c7c006e9cd10d9fb4b
+OperWay=0

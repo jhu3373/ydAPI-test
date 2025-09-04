@@ -1,0 +1,240 @@
+11:43:41 YD API start
+11:43:41 version 1.501.24.0
+11:43:41 build time Feb 21 2025 12:48:00
+11:43:41 build version GCC 13.2.0
+11:43:41 TCP trading server 0 connected
+11:43:41 Client report error:empty bios serial:2@2025-08-21 11:43:41@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+11:43:41 start receiving UDP marketdata
+11:43:41 TCP MD server connected
+11:43:55 YD API start
+11:43:55 version 1.501.24.0
+11:43:55 build time Feb 21 2025 12:48:00
+11:43:55 build version GCC 13.2.0
+11:44:00 TCP trading server connection point changed
+11:44:00 TCP trading server disconnected
+11:44:00 TCP trading server 1 connected
+11:44:00 Client report error:empty bios serial:2@2025-08-21 11:44:00@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+11:44:00 start receiving UDP marketdata
+11:44:00 TCP MD server connected
+11:47:02 TCP MD server disconnected
+11:53:10 YD API start
+11:53:10 version 1.501.24.0
+11:53:10 build time Feb 21 2025 12:48:00
+11:53:10 build version GCC 13.2.0
+11:53:10 TCP trading server 0 connected
+11:53:10 Client report error:empty bios serial:2@2025-08-21 11:53:10@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+11:53:10 start receiving UDP marketdata
+11:53:10 TCP MD server connected
+12:01:32 TCP MD server disconnected
+12:04:12 YD API start
+12:04:12 version 1.501.24.0
+12:04:12 build time Feb 21 2025 12:48:00
+12:04:12 build version GCC 13.2.0
+12:04:12 TCP trading server 0 connected
+12:04:12 Client report error:empty bios serial:2@2025-08-21 12:04:12@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+12:04:12 start receiving UDP marketdata
+12:04:12 TCP MD server connected
+13:03:22 YD API start
+13:03:22 version 1.501.24.0
+13:03:22 build time Feb 21 2025 12:48:00
+13:03:22 build version GCC 13.2.0
+13:03:22 TCP trading server 0 connected
+13:03:22 Client report error:empty bios serial:2@2025-08-21 13:03:22@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+13:03:22 start receiving UDP marketdata
+13:03:22 TCP MD server connected
+13:29:51 TCP trading server disconnected
+13:29:51 TCP MD server disconnected
+13:31:01 TCP MD server connected
+13:31:06 TCP trading server 0 connected
+13:31:06 Client report error:empty bios serial:2@2025-08-21 13:31:06@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+13:31:06 Server switched
+13:31:06 TCP trading server disconnected
+13:31:06 TCP MD server disconnected
+13:31:06 TCP trading server 0 connected
+13:31:06 Client report error:empty bios serial:2@2025-08-21 13:31:06@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+13:31:06 start receiving UDP marketdata
+13:31:06 TCP MD server connected
+15:03:20 YD API start
+15:03:20 version 1.501.24.0
+15:03:20 build time Feb 21 2025 12:48:00
+15:03:20 build version GCC 13.2.0
+15:03:20 TCP trading server 0 connected
+15:03:20 Client report error:empty bios serial:2@2025-08-21 15:03:20@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+15:03:21 start receiving UDP marketdata
+15:03:21 TCP MD server connected
+15:54:37 YD API start
+15:54:37 version 1.501.24.0
+15:54:37 build time Feb 21 2025 12:48:00
+15:54:37 build version GCC 13.2.0
+15:54:37 TCP trading server 0 connected
+15:54:37 Client report error:empty bios serial:2@2025-08-21 15:54:37@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+15:54:38 start receiving UDP marketdata
+15:54:38 TCP MD server connected
+16:19:32 YD API start
+16:19:32 version 1.501.24.0
+16:19:32 build time Feb 21 2025 12:48:00
+16:19:32 build version GCC 13.2.0
+16:19:32 TCP trading server 0 connected
+16:19:32 Client report error:empty bios serial:2@2025-08-21 16:19:32@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+16:19:32 start receiving UDP marketdata
+16:19:32 TCP MD server connected
+16:19:48 YD API start
+16:19:48 version 1.501.24.0
+16:19:48 build time Feb 21 2025 12:48:00
+16:19:48 build version GCC 13.2.0
+16:19:48 TCP trading server 0 connected
+16:19:48 Client report error:empty bios serial:2@2025-08-21 16:19:48@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+16:19:48 start receiving UDP marketdata
+16:19:48 TCP MD server connected
+16:19:57 YD API start
+16:19:57 version 1.501.24.0
+16:19:57 build time Feb 21 2025 12:48:00
+16:19:57 build version GCC 13.2.0
+16:19:57 TCP trading server 0 connected
+16:19:57 Client report error:empty bios serial:2@2025-08-21 16:19:57@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+16:19:57 start receiving UDP marketdata
+16:19:57 TCP MD server connected
+16:47:31 YD API start
+16:47:31 version 1.501.24.0
+16:47:31 build time Feb 21 2025 12:48:00
+16:47:31 build version GCC 13.2.0
+16:47:31 TCP trading server 0 connected
+16:47:31 Client report error:empty bios serial:2@2025-08-21 16:47:31@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+16:47:31 start receiving UDP marketdata
+16:47:31 TCP MD server connected
+16:55:05 TCP MD server disconnected
+16:55:05 TCP MD server disconnected
+17:26:39 YD API start
+17:26:39 version 1.501.24.0
+17:26:39 build time Feb 21 2025 12:48:00
+17:26:39 build version GCC 13.2.0
+17:27:44 TCP trading server connection point changed
+17:27:44 TCP trading server disconnected
+17:27:44 TCP trading server 1 connected
+17:27:44 Client report error:empty bios serial:2@2025-08-21 17:27:44@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+17:27:44 start receiving UDP marketdata
+17:27:44 TCP MD server connected
+17:29:52 YD API start
+17:29:52 version 1.501.24.0
+17:29:52 build time Feb 21 2025 12:48:00
+17:29:52 build version GCC 13.2.0
+17:29:57 TCP trading server connection point changed
+17:29:57 TCP trading server disconnected
+17:29:57 TCP trading server 1 connected
+17:29:57 Client report error:empty bios serial:2@2025-08-21 17:29:57@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+17:29:57 start receiving UDP marketdata
+17:29:57 TCP MD server connected
+17:30:21 YD API start
+17:30:21 version 1.501.24.0
+17:30:21 build time Feb 21 2025 12:48:00
+17:30:21 build version GCC 13.2.0
+17:30:26 TCP trading server connection point changed
+17:30:26 TCP trading server disconnected
+17:30:26 TCP trading server 1 connected
+17:30:26 Client report error:empty bios serial:2@2025-08-21 17:30:26@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+17:30:26 start receiving UDP marketdata
+17:30:26 TCP MD server connected
+17:39:34 YD API start
+17:39:34 version 1.501.24.0
+17:39:34 build time Feb 21 2025 12:48:00
+17:39:34 build version GCC 13.2.0
+17:39:39 TCP trading server connection point changed
+17:39:39 TCP trading server disconnected
+17:39:39 TCP trading server 1 connected
+17:39:39 Client report error:empty bios serial:2@2025-08-21 17:39:39@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+17:39:39 start receiving UDP marketdata
+17:39:39 TCP MD server connected
+17:42:52 YD API start
+17:42:52 version 1.501.24.0
+17:42:52 build time Feb 21 2025 12:48:00
+17:42:52 build version GCC 13.2.0
+17:42:57 TCP trading server connection point changed
+17:42:57 TCP trading server disconnected
+17:42:57 TCP trading server 1 connected
+17:42:57 Client report error:empty bios serial:2@2025-08-21 17:42:57@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+17:42:57 start receiving UDP marketdata
+17:42:57 TCP MD server connected
+17:57:10 YD API start
+17:57:10 version 1.501.24.0
+17:57:10 build time Feb 21 2025 12:48:00
+17:57:10 build version GCC 13.2.0
+17:57:10 TCP trading server 0 connected
+17:57:10 Client report error:empty bios serial:2@2025-08-21 17:57:10@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+17:57:10 start receiving UDP marketdata
+17:57:10 TCP MD server connected
+17:57:18 YD API start
+17:57:18 version 1.501.24.0
+17:57:18 build time Feb 21 2025 12:48:00
+17:57:18 build version GCC 13.2.0
+17:57:18 TCP trading server 0 connected
+17:57:18 Client report error:empty bios serial:2@2025-08-21 17:57:18@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+17:57:18 start receiving UDP marketdata
+17:57:18 TCP MD server connected
+17:58:08 YD API start
+17:58:08 version 1.501.24.0
+17:58:08 build time Feb 21 2025 12:48:00
+17:58:08 build version GCC 13.2.0
+17:58:08 TCP trading server 0 connected
+17:58:08 Client report error:empty bios serial:2@2025-08-21 17:58:08@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+17:58:08 start receiving UDP marketdata
+17:58:08 TCP MD server connected
+18:00:57 TCP trading server disconnected
+18:00:57 TCP MD server disconnected
+18:04:52 TCP trading server 0 connected
+18:04:52 TCP MD server connected
+18:04:52 Client report error:empty bios serial:2@2025-08-21 18:04:52@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+18:04:52 Server switched
+18:04:52 TCP trading server disconnected
+18:04:52 TCP MD server disconnected
+18:04:52 TCP trading server 0 connected
+18:04:52 Client report error:empty bios serial:2@2025-08-21 18:04:52@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+18:04:52 start receiving UDP marketdata
+18:04:52 TCP MD server connected
+18:06:03 YD API start
+18:06:03 version 1.501.24.0
+18:06:03 build time Feb 21 2025 12:48:00
+18:06:03 build version GCC 13.2.0
+18:06:03 TCP trading server 0 connected
+18:06:03 Client report error:empty bios serial:2@2025-08-21 18:06:03@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+18:06:03 start receiving UDP marketdata
+18:06:03 TCP MD server connected
+18:06:10 YD API start
+18:06:10 version 1.501.24.0
+18:06:10 build time Feb 21 2025 12:48:00
+18:06:10 build version GCC 13.2.0
+18:06:10 TCP trading server 0 connected
+18:06:10 Client report error:empty bios serial:2@2025-08-21 18:06:10@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+18:06:10 start receiving UDP marketdata
+18:06:10 TCP MD server connected
+18:06:42 YD API start
+18:06:42 version 1.501.24.0
+18:06:42 build time Feb 21 2025 12:48:00
+18:06:42 build version GCC 13.2.0
+18:06:42 TCP trading server 0 connected
+18:06:42 Client report error:empty bios serial:2@2025-08-21 18:06:42@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+18:06:42 start receiving UDP marketdata
+18:06:42 TCP MD server connected
+18:07:23 YD API start
+18:07:23 version 1.501.24.0
+18:07:23 build time Feb 21 2025 12:48:00
+18:07:23 build version GCC 13.2.0
+18:07:23 TCP trading server 0 connected
+18:07:23 Client report error:empty bios serial:2@2025-08-21 18:07:23@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+18:07:24 start receiving UDP marketdata
+18:07:24 TCP MD server connected
+18:08:48 YD API start
+18:08:48 version 1.501.24.0
+18:08:48 build time Feb 21 2025 12:48:00
+18:08:48 build version GCC 13.2.0
+18:08:48 TCP trading server 0 connected
+18:08:48 Client report error:empty bios serial:2@2025-08-21 18:08:48@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+18:08:48 start receiving UDP marketdata
+18:08:48 TCP MD server connected
+18:16:29 YD API start
+18:16:29 version 1.501.24.0
+18:16:29 build time Feb 21 2025 12:48:00
+18:16:29 build version GCC 13.2.0
+18:16:29 TCP trading server 0 connected
+18:16:29 Client report error:empty bios serial:2@2025-08-21 18:16:29@172.20.140.37@@00155D8259E7@@jhu3373w@6.6.8@60022480b4a79ab1@1F8BFBFF000A06A4@
+18:16:29 start receiving UDP marketdata
+18:16:29 TCP MD server connected
