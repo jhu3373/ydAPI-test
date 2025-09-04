@@ -3,13 +3,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-#include <cstdio>
-#include <cstdlib>
+#include <errno.h>
 #include <thread>
 #include <chrono>
-
-#include <iostream>
 
 #include "./include/500/ydApi.h"
 #include "./include/500/ydError.h"
@@ -22,9 +18,9 @@ void bindCurrentThreadToCore(int core_id) {
     pthread_t current_thread = pthread_self();
     int rc = pthread_setaffinity_np(current_thread, sizeof(cpu_set_t), &cpuset);
     if (rc != 0) {
-        std::cerr << "Error setting CPU affinity: " << strerror(errno) << std::endl;
+        fprintf(stderr, "Error setting CPU affinity: %s\n", strerror(errno));
     } else {
-        std::cout << "Thread bound to CPU " << core_id << std::endl;
+        printf("Thread bound to CPU %d\n", core_id);
     }
 }
 
@@ -94,7 +90,7 @@ public:
 			m_pApi->insertOrder(&inputOrder, ydInstrument);
 			long long endTime = getYDNanoTimestamp();
 		
-			std::cout << "Run " << i + 1 << ": " << (endTime - beginTime) << " ns" << std::endl;
+                        printf("Run %d: %lld ns\n", i + 1, (endTime - beginTime));
 		
 			std::this_thread::sleep_for(std::chrono::milliseconds(100));
 		}

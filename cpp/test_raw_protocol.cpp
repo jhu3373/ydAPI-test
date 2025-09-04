@@ -1,13 +1,12 @@
 #include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 #include "./include/486/ydApi.h"
 #include "./include/486/ydError.h"
 #include <string.h>
-#include <iostream>
 #include <sstream>
-#include <thread> 
 #include <arpa/inet.h>
-#include <cstring>
 
 //裸协议报单
 
@@ -54,17 +53,17 @@ public:
 
 		unsigned char header[16]; 
 		
-		int header_len = m_pApi->getClientPacketHeader(YDApi::YD_CLIENT_PACKET_INSERT_NORMAL_ORDER,header, 16);
-		if (header_len == 0) {
-			std::cerr << "获取报文头失败！" << std::endl;
-			return;
-		}
+                int header_len = m_pApi->getClientPacketHeader(YDApi::YD_CLIENT_PACKET_INSERT_NORMAL_ORDER,header, 16);
+                if (header_len == 0) {
+                        fprintf(stderr, "获取报文头失败！\n");
+                        return;
+                }
 
-		int sock = socket(AF_INET, SOCK_DGRAM, 0);
-		if (sock < 0) {
-			std::cerr << "创建socket失败！" << std::endl;
-			return;
-		}
+                int sock = socket(AF_INET, SOCK_DGRAM, 0);
+                if (sock < 0) {
+                        fprintf(stderr, "创建socket失败！\n");
+                        return;
+                }
 
 		sockaddr_in server_addr;
 		server_addr.sin_family = AF_INET;
@@ -80,11 +79,11 @@ public:
 	void send_order(int sock, const sockaddr_in &server_addr){
 		unsigned char packet[128] = {0};  // 初始化报文存储区
 		unsigned char header[16];  
-		int header_len = m_pApi->getClientPacketHeader(YDApi::YD_CLIENT_PACKET_INSERT_NORMAL_ORDER, header, 16);
-		if (header_len == 0) {
-			std::cerr << "获取报文头失败！" << std::endl;
-			return;
-		}
+                int header_len = m_pApi->getClientPacketHeader(YDApi::YD_CLIENT_PACKET_INSERT_NORMAL_ORDER, header, 16);
+                if (header_len == 0) {
+                        fprintf(stderr, "获取报文头失败！\n");
+                        return;
+                }
 	
 		// 复制报文头
 		memcpy(packet, header, header_len);
@@ -117,16 +116,16 @@ public:
 		uint8_t orderType = 0;  // 限价单
 		packet[40] = orderType;
 
-		std::cout << "要发送的报文内容：" << std::endl;
-		for (size_t i = 0; i < sizeof(packet); ++i) {
-			printf("%02X ", packet[i]);  // 以十六进制格式打印
-			if ((i + 1) % 8 == 0) std::cout << std::endl;  // 每8字节换行
-		}
-		std::cout << std::endl;
-	
-		// 发送报文
-		sendto(sock, packet, sizeof(packet), 0, (struct sockaddr*)&server_addr, sizeof(server_addr));
-		std::cout << "报单发送成功" << std::endl;
+                printf("要发送的报文内容：\n");
+                for (size_t i = 0; i < sizeof(packet); ++i) {
+                        printf("%02X ", packet[i]);  // 以十六进制格式打印
+                        if ((i + 1) % 8 == 0) printf("\n");  // 每8字节换行
+                }
+                printf("\n");
+
+                // 发送报文
+                sendto(sock, packet, sizeof(packet), 0, (struct sockaddr*)&server_addr, sizeof(server_addr));
+                printf("报单发送成功\n");
 
 	}
 
@@ -164,7 +163,7 @@ public:
 				<< "CancelTimeStamp: " << pOrder->CancelTimeStamp << ", "
 				<< "SessionID: " << pOrder->SessionID;
 			// 一行打印
-			std::cout << oss.str() << std::endl;
+                        printf("%s\n", oss.str().c_str());
 			last_order_sys_id = pOrder->LongOrderSysID;
 		}
 	}

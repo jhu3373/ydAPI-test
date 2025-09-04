@@ -1,11 +1,10 @@
 #include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 #include "../include/500/ydApi.h"
 #include "../include/500/ydError.h"
 #include <string.h>
-#include <iostream>
-#include <sstream>
-#include <thread> 
 #include <filesystem>
 #include <vector>
 
@@ -140,11 +139,11 @@ int main(int argc, char *argv[])
 		}
 	}
 
-	std::cout << "Available configuration files:\n";
-	for (size_t i = 0; i < configFiles.size(); ++i)
-	{
-		std::cout << i + 1 << ": " << configFiles[i].path().filename().string() << "\n";
-	}
+        printf("Available configuration files:\n");
+        for (size_t i = 0; i < configFiles.size(); ++i)
+        {
+                printf("%zu: %s\n", i + 1, configFiles[i].path().filename().string().c_str());
+        }
 
 
 	if (argc != 4)

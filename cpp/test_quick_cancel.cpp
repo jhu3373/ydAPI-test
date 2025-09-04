@@ -1,11 +1,11 @@
 #include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 #include "./include/486/ydApi.h"
 #include "./include/486/ydError.h"
 #include <string.h>
-#include <iostream>
 #include <sstream>
-#include <thread> 
 
 //快速报撤单
 
@@ -81,12 +81,12 @@ public:
 
 	virtual void notifyGroupMaxOrderRef(const int groupMaxOrderRef[]) 
 	{
-        std::cout << "groupMaxOrderRef: ";
-        for (int i = 0; i<10; ++i) 
-		{ 
-            std::cout << groupMaxOrderRef[i] << " ";
+        printf("groupMaxOrderRef: ");
+        for (int i = 0; i<10; ++i)
+                {
+            printf("%d ", groupMaxOrderRef[i]);
         }
-        std::cout << std::endl;
+        printf("\n");
     }
 
 	virtual void notifyFailedCancelOrder(const YDFailedCancelOrder *pFailedCancelOrder,const YDExchange *pExchange,const YDAccount *pAccount)
@@ -129,7 +129,7 @@ public:
 				<< "SessionID: " << pOrder->SessionID;
 		
 			// 一行打印
-			std::cout << oss.str() << std::endl;
+                        printf("%s\n", oss.str().c_str());
 			last_order_sys_id = pOrder->LongOrderSysID;
 
 			// cancelOrder by LongOrderSysID
