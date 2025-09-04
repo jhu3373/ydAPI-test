@@ -4,15 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <cstdio>
-#include <cstdlib>
-#include <thread>
-#include <chrono>
-
-#include <sstream>
-
-#include <iostream>
-
 #include "../include/500/ydApi.h"
 #include "../include/500/ydUtil.h"
 #include "../include/500/ydError.h"

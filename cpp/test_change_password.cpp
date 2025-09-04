@@ -1,10 +1,9 @@
 #include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 #include "../include/500/ydApi.h"
 #include "../include/500/ydError.h"
-#include <string.h>
-#include <iostream>
-#include <sstream>
 
 class MyYDListener: public YDListener
 {

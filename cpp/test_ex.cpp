@@ -1,18 +1,14 @@
-#include <cstddef>  // for std::size_t
-#include <iostream>
-
-#include <iostream>
-#include <limits>
+#include <stdio.h>
 
 int main()
 {
 
     char ch1{ 0 }; // (preferred)
-    std::cout << ch1; // cout prints character 'a'
+    printf("%c", ch1); // prints character 'a'
 
     char ch2{ 88 }; // code point for 'b' (not preferred)
-    std::cout << ch2; // cout prints a character ('b')
-
+    printf("%c", ch2); // prints a character ('b')
 
     return 0;
 }
+
