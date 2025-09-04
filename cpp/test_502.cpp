@@ -11,19 +11,38 @@
 class MyYDListener: public YDListener
 {
 private:
-	YDExtendedApi *m_pApi;
-	const char *m_username,*m_password;
-	const YDInstrument *m_pInstrument;
-	const YDInstrument *ydInstrument;
-	const YDExchange *ydExchange;
-	const YDAccount *myAccount;
+        YDExtendedApi *m_pApi;
+        const char *m_username,*m_password;
+        const YDInstrument *m_pInstrument;
+        const YDInstrument *ydInstrument;
+        const YDExchange *ydExchange;
+        const YDAccount *myAccount;
+
+        void placeOrder(const YDInstrument* instr, int dir,
+                        int offset, double price, int volume, int orderRef)
+        {
+                YDInputOrder inputOrder;
+                memset(&inputOrder, 0, sizeof(inputOrder));
+                inputOrder.YDOrderFlag = YD_YOF_Normal;
+                inputOrder.OrderType = YD_ODT_Limit;
+                inputOrder.Direction = dir;
+                inputOrder.OffsetFlag = offset;
+                inputOrder.HedgeFlag = YD_HF_Speculation;
+                inputOrder.Price = price;
+                inputOrder.OrderVolume = volume;
+                inputOrder.OrderRef = orderRef;
+                inputOrder.OrderGroupID = 0;
+                printf("Inserting order: InstrumentID=%s, Price=%.3f, Volume=%d\n",
+                       instr->InstrumentID, price, volume);
+                m_pApi->insertOrder(&inputOrder, instr);
+        }
 
 public:
-	MyYDListener(YDExtendedApi *pApi,const char *username,const char *password)
-	{
-		m_pApi=pApi;
-		m_username=username;
-		m_password=password;
+        MyYDListener(YDExtendedApi *pApi,const char *username,const char *password)
+        {
+                m_pApi=pApi;
+                m_username=username;
+                m_password=password;
 	}
 	virtual void notifyReadyForLogin(bool hasLoginFailed)
 	{
@@ -93,41 +112,17 @@ public:
 
 		m_pApi->setRelayContext1(clientInfo, loginOption);
 		
-		// buy
-		m_pInstrument=m_pApi->getInstrumentByID("600001.SH");
+                // buy
+                m_pInstrument=m_pApi->getInstrumentByID("600001.SH");
+                placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
+                           m_pInstrument->m_pMarketData->LowerLimitPrice,
+                           m_pInstrument->QtyUnit, 100);
 
-		YDInputOrder inputOrder;
-		memset(&inputOrder,0,sizeof(inputOrder));
-		inputOrder.YDOrderFlag=YD_YOF_Normal;
-		inputOrder.OrderType=YD_ODT_Limit;
-		inputOrder.Direction=YD_D_Buy;
-		inputOrder.OffsetFlag=YD_OF_Open;
-		inputOrder.HedgeFlag=YD_HF_Speculation;
-        
-		inputOrder.Price=m_pInstrument->m_pMarketData->LowerLimitPrice;
-		inputOrder.OrderVolume=m_pInstrument->QtyUnit;
-		inputOrder.OrderRef=100;
-		inputOrder.OrderGroupID=0;
-		printf("Inserting order: InstrumentID=%s, Price=%.3f, Volume=%d\n",
-			m_pInstrument->InstrumentID, inputOrder.Price, inputOrder.OrderVolume);
-
-		// sell
-		m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
-
-		YDInputOrder inputOrder2;
-		memset(&inputOrder2,0,sizeof(inputOrder2));
-		inputOrder2.YDOrderFlag=YD_YOF_Normal;
-		inputOrder2.OrderType=YD_ODT_Limit;
-		inputOrder2.Direction=YD_D_Sell;
-		inputOrder2.OffsetFlag=YD_OF_Close;
-		inputOrder2.HedgeFlag=YD_HF_Speculation;
-
-		inputOrder2.Price=m_pInstrument->m_pMarketData->UpperLimitPrice;
-		inputOrder2.OrderVolume=m_pInstrument->QtyUnit;
-		inputOrder2.OrderRef=101;
-		inputOrder2.OrderGroupID=0;
-		printf("Inserting order: InstrumentID=%s, Price=%.3f, Volume=%d\n",
-			m_pInstrument->InstrumentID, inputOrder2.Price, inputOrder2.OrderVolume);
+                // sell
+                m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
+                placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Close,
+                           m_pInstrument->m_pMarketData->UpperLimitPrice,
+                           m_pInstrument->QtyUnit, 101);
 				
 	}
 
