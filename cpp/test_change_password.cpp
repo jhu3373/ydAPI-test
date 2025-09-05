@@ -52,8 +52,6 @@ public:
 		}
 	}
 
-
-
 	virtual void notifyExtendedAccount(const YDExtendedAccount *pAccount)
 	{
 		printf("notifyExtendedAccount: Withdraw=%f, Deposit=%f\n",
@@ -71,7 +69,7 @@ public:
 			m_pApi->alterMoney(pAccount, YD_AM_DepositTo, 10000000);
 			m_pApi->changePassword(pAccount->AccountID, "", "123");
 			//m_pApi->alterMoney(pAccount, YD_AM_TryWithdraw, 5000);
-			m_pApi->alterMoney(pAccount, YD_AM_DepositTo, 10000000);
+			//m_pApi->alterMoney(pAccount, YD_AM_DepositTo, 10000000);
 		}
 
 	}
@@ -117,10 +115,17 @@ int main(int argc, char *argv[])
 		printf("%s <config file> <username> <password>\n", argv[0]);
 		return 1;
 	}
+	const char *configFilename = "../config/config_mysql_sse.txt";
+	const char *username = "admin";
+	const char *password = "admin";
 
-	startMyExample(argv[1], argv[2], argv[3]);
+	startMyExample(configFilename, username, password);
 
-
+	const char *configFilename2 = "../config/config_mysql_szse.txt";
+	const char *username2 = "admin";
+	const char *password2 = "admin";
+	startMyExample(configFilename2, username2, password2);
+	
 
 	for (;;)
 	{

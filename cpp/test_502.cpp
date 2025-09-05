@@ -37,6 +37,16 @@ private:
                 m_pApi->insertOrder(&inputOrder, instr);
         }
 
+		void cancelOrder(int orderRef)
+		{
+			YDCancelOrder cancelOrder;
+			memset(&cancelOrder, 0, sizeof(cancelOrder));
+			cancelOrder.OrderRef = orderRef;
+			const YDExchange *m_pExchange = m_pApi->getExchange(0);
+			printf("Canceling order: OrderRef=%d\n", orderRef);
+			m_pApi->cancelOrder(&cancelOrder, m_pExchange);
+		}
+
 public:
         MyYDListener(YDExtendedApi *pApi,const char *username,const char *password)
         {
@@ -73,11 +83,9 @@ public:
 	{
 	    printf("finish caught up.\n");
 
-
 		printf("Holding data:");
 		YDExtendedHoldingFilter filter;
 		memset(&filter, 0, sizeof(YDExtendedHoldingFilter));
-
 
 	    int count = m_pApi->findExtendedHoldings(&filter, 0, nullptr);
 		printf("Found %d positions\n", count);
@@ -111,21 +119,34 @@ public:
 		int loginOption = 49;
 
 		m_pApi->setRelayContext1(clientInfo, loginOption);
-		
-                // buy
+                // 买入
                 m_pInstrument=m_pApi->getInstrumentByID("600001.SH");
                 placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
                            m_pInstrument->m_pMarketData->LowerLimitPrice,
-                           m_pInstrument->QtyUnit, 100);
+                           1000, 100);
 
-                // sell
+                // 卖出
                 m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
                 placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Close,
                            m_pInstrument->m_pMarketData->UpperLimitPrice,
-                           m_pInstrument->QtyUnit, 101);
+                           1000, 101);
+				
+				// 委托并撤单
+				m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
+				placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
+						   m_pInstrument->m_pMarketData->LowerLimitPrice,
+						   2000, 102);
+
+				sleep(1);
+
+				m_pApi->cancelOrder(102, ydExchange, myAccount);
+
+				// 质押式逆回购
+
+				// ETF申赎
+
 				
 	}
-
 
 	virtual void notifyCombPosition(const YDCombPosition *pCombPosition,const YDCombPositionDef *pCombPositionDef,const YDAccount *pAccount)
 	{
@@ -146,6 +167,42 @@ public:
 	void notifyChangePassword(int errorNo)
 	{
 		printf("Password changed, Error number: %d\n", errorNo);
+	}
+
+	virtual void notifyOrder(const YDOrder *pOrder,const YDInstrument *pInstrument,const YDAccount *pAccount)
+	{
+		{
+			std::ostringstream oss;
+			oss << "Direction: " << static_cast<int>(pOrder->Direction) << ", "
+				<< "OffsetFlag: " << static_cast<int>(pOrder->OffsetFlag) << ", "
+				<< "HedgeFlag: " << static_cast<int>(pOrder->HedgeFlag) << ", "
+				<< "ConnectionSelectionType: " << static_cast<int>(pOrder->ConnectionSelectionType) << ", "
+			    << "Price: " << pOrder->Price << ", "
+			    << "OrderVolume: " << pOrder->OrderVolume << ", "
+				<< "OrderRef: " << pOrder->OrderRef << ", "
+				<< "OrderType: " << static_cast<int>(pOrder->OrderType) << ", "
+				<< "YDOrderFlag: " << static_cast<int>(pOrder->YDOrderFlag) << ", "
+				<< "ConnectionID: " << static_cast<int>(pOrder->ConnectionID) << ", "
+				<< "RealConnectionID: " << static_cast<int>(pOrder->RealConnectionID) << ", "
+				<< "ErrorNo: " << pOrder->ErrorNo << ", "
+				<< "ExchangeRef: " << pOrder->ExchangeRef << ", "
+				<< "OrderSysID: " << pOrder->OrderSysID << ", "
+				<< "OrderStatus: " << pOrder->OrderStatus << ", "
+				<< "TradeVolume: " << pOrder->TradeVolume << ", "
+				<< "InsertTime: " << pOrder->InsertTime << ", "
+				<< "OrderLocalID: " << pOrder->OrderLocalID << ", "
+				<< "OrderGroupID: " << static_cast<int>(pOrder->OrderGroupID) << ", "
+				<< "GroupOrderRefControl: " << pOrder->GroupOrderRefControl << ", "
+				<< "OrderTriggerType: " << pOrder->OrderTriggerType << ", "
+				<< "ExchangeOrderAttribute: " << pOrder->ExchangeOrderAttribute << ", "
+				<< "UserRef: " << pOrder->UserRef << ", "
+				<< "InsertTimeStamp: " << pOrder->InsertTimeStamp << ", "
+			    << "LongOrderSysID: " << pOrder->LongOrderSysID << ", "
+				<< "CancelTimeStamp: " << pOrder->CancelTimeStamp << ", "
+				<< "SessionID: " << pOrder->SessionID;
+
+            printf("%s\n", oss.str().c_str());
+		}
 	}
 
 
