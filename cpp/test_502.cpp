@@ -18,6 +18,7 @@ private:
         const YDInstrument *ydInstrument;
         const YDExchange *ydExchange;
         const YDAccount *myAccount;
+		int tmp_order_ref;
 
         void placeOrder(const YDInstrument* instr, int dir,
                         int offset, double price, int volume, int orderRef)
@@ -32,7 +33,7 @@ private:
                 inputOrder.Price = price;
                 inputOrder.OrderVolume = volume;
                 inputOrder.OrderRef = orderRef;
-                inputOrder.OrderGroupID = 0;
+                inputOrder.OrderGroupID = 100;
                 printf("Inserting order: InstrumentID=%s, Price=%.3f, Volume=%d\n",
                        instr->InstrumentID, price, volume);
                 m_pApi->insertOrder(&inputOrder, instr);
@@ -43,6 +44,7 @@ private:
 			YDCancelOrder cancelOrder;
 			memset(&cancelOrder, 0, sizeof(cancelOrder));
 			cancelOrder.OrderRef = orderRef;
+			cancelOrder.OrderGroupID = 100;
 			const YDExchange *m_pExchange = m_pApi->getExchange(0);
 			printf("Canceling order: OrderRef=%d\n", orderRef);
 			m_pApi->cancelOrder(&cancelOrder, m_pExchange);
@@ -55,6 +57,7 @@ public:
                 m_username=username;
                 m_password=password;
 	}
+
 	virtual void notifyReadyForLogin(bool hasLoginFailed)
 	{
 		if (!m_pApi->login(m_username,m_password,NULL,NULL))
@@ -63,6 +66,7 @@ public:
 			exit(1);
 		}
 	}
+
 	virtual void notifyLogin(int errorNo, int maxOrderRef, bool isMonitor)
 	{
 		if (errorNo==0)
@@ -75,10 +79,12 @@ public:
 			exit(1);
 		}
 	}
+	
 	virtual void notifyFinishInit(void)
 	{
         printf("finish init.\n");
 	}
+
 
     virtual void notifyCaughtUp(void)
 	{
@@ -120,33 +126,34 @@ public:
 		int loginOption = 49;
 
 		m_pApi->setRelayContext1(clientInfo, loginOption);
-                // 买入
-                m_pInstrument=m_pApi->getInstrumentByID("600001.SH");
-                placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
-                           m_pInstrument->m_pMarketData->LowerLimitPrice,
-                           1000, 100);
+        
+		// 买入 成交
+		m_pInstrument=m_pApi->getInstrumentByID("600001.SH");
+		placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
+					m_pInstrument->m_pMarketData->LowerLimitPrice,
+					1000, m_pApi->getNextOrderRef(100));
 
-                // 卖出
-                m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
-                placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Close,
-                           m_pInstrument->m_pMarketData->UpperLimitPrice,
-                           1000, 101);
-				
-				// 委托并撤单
-				m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
-                               placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
-                                                  m_pInstrument->m_pMarketData->LowerLimitPrice,
-                                                  2000, 102);
+		// 卖出 成交
+		m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
+		placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Close,
+					m_pInstrument->m_pMarketData->UpperLimitPrice,
+					1000, m_pApi->getNextOrderRef(100));
+		
+		// 委托并撤单 之后改成部成部撤
+		m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
+		
+		tmp_order_ref = m_pApi->getNextOrderRef(100);
+		placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
+					m_pInstrument->m_pMarketData->LowerLimitPrice,
+					2000, tmp_order_ref);
 
-                                sleep(1);
+		//sleep(1);
 
-                                ydExchange = m_pApi->getExchange(0);
-                                myAccount  = m_pApi->getAccount(0);
-                                m_pApi->cancelOrder(102, ydExchange, myAccount);
+		cancelOrder(tmp_order_ref);
 
-				// 质押式逆回购
+		// 质押式逆回购
 
-				// ETF申赎
+		// ETF申赎
 
 				
 	}
