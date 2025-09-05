@@ -133,13 +133,15 @@ public:
 				
 				// 委托并撤单
 				m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
-				placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
-						   m_pInstrument->m_pMarketData->LowerLimitPrice,
-						   2000, 102);
+                               placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
+                                                  m_pInstrument->m_pMarketData->LowerLimitPrice,
+                                                  2000, 102);
 
-				sleep(1);
+                                sleep(1);
 
-				m_pApi->cancelOrder(102, ydExchange, myAccount);
+                                ydExchange = m_pApi->getExchange(0);
+                                myAccount  = m_pApi->getAccount(0);
+                                m_pApi->cancelOrder(102, ydExchange, myAccount);
 
 				// 质押式逆回购
 
