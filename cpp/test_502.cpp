@@ -151,9 +151,12 @@ public:
 
 	virtual void notifyCombPosition(const YDCombPosition *pCombPosition,const YDCombPositionDef *pCombPositionDef,const YDAccount *pAccount)
 	{
-		printf("notifyCombPosition_YDCombPosition: AccountRef=%i, CombPositionRef=%d, CombPositionDetailID=%d, Position=%d\n",
-			pCombPosition->AccountRef, pCombPosition->CombPositionRef, pCombPosition->Position, pCombPosition->CombPositionDetailID);
-	}
+                printf("notifyCombPosition_YDCombPosition: AccountRef=%i, CombPositionRef=%d, CombPositionDetailID=%d, Position=%d\n",
+                        pCombPosition->AccountRef,
+                        pCombPosition->CombPositionRef,
+                        pCombPosition->CombPositionDetailID,
+                        pCombPosition->Position);
+        }
 
 	virtual void notifyCombPositionOrder(const YDOrder *pOrder,const YDCombPositionDef *pCombPositionDef,const YDAccount *pAccount)
 	{
