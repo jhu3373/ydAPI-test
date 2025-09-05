@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sstream>
 
 #include "../include/500/ydApi.h"
 #include "../include/500/ydUtil.h"
