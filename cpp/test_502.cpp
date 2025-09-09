@@ -127,31 +127,48 @@ public:
 
 		m_pApi->setRelayContext1(clientInfo, loginOption);
         
-		// 买入 成交
+		// 股票 买入 成交
 		m_pInstrument=m_pApi->getInstrumentByID("600001.SH");
 		placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
 					m_pInstrument->m_pMarketData->LowerLimitPrice,
 					1000, m_pApi->getNextOrderRef(100));
 
-		// 卖出 成交
+		// 股票 卖出 成交
 		m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
 		placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Close,
 					m_pInstrument->m_pMarketData->UpperLimitPrice,
 					1000, m_pApi->getNextOrderRef(100));
 		
-		// 委托并撤单 之后改成部成部撤
+		// 股票 委托并撤单 之后改成部成部撤
 		m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
 		
 		tmp_order_ref = m_pApi->getNextOrderRef(100);
 		placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
 					m_pInstrument->m_pMarketData->LowerLimitPrice,
 					2000, tmp_order_ref);
-
-		//sleep(1);
-
+		sleep(1);
 		cancelOrder(tmp_order_ref);
 
+        // 国债 买入 成交
+		m_pInstrument=m_pApi->getInstrumentByID("110002.SH");
+		placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
+			        m_pInstrument->m_pMarketData->PreSettlementPrice,
+					1000, m_pApi->getNextOrderRef(100));
+		
+		// 国债 卖出 成交
+		sleep(1);
+		m_pInstrument=m_pApi->getInstrumentByID("110002.SH");
+		placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Close,
+			        m_pInstrument->m_pMarketData->PreSettlementPrice,
+					1000, m_pApi->getNextOrderRef(100));
+
+		
+
 		// 质押式逆回购
+		m_pInstrument=m_pApi->getInstrumentByID("204001.SH");
+		placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Open,
+			        m_pInstrument->m_pMarketData->PreSettlementPrice,
+					1000, m_pApi->getNextOrderRef(100));
 
 		// ETF申赎
 
@@ -200,6 +217,7 @@ public:
 				<< "ErrorNo: " << pOrder->ErrorNo << ", "
 				<< "ExchangeRef: " << pOrder->ExchangeRef << ", "
 				<< "OrderSysID: " << pOrder->OrderSysID << ", "
+				<< "LongOrderSysID: " << pOrder->LongOrderSysID << ", "
 				<< "OrderStatus: " << pOrder->OrderStatus << ", "
 				<< "TradeVolume: " << pOrder->TradeVolume << ", "
 				<< "InsertTime: " << pOrder->InsertTime << ", "
