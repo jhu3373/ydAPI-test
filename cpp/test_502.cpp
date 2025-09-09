@@ -15,9 +15,6 @@ private:
         YDExtendedApi *m_pApi;
         const char *m_username,*m_password;
         const YDInstrument *m_pInstrument;
-        const YDInstrument *ydInstrument;
-        const YDExchange *ydExchange;
-        const YDAccount *myAccount;
 		int tmp_order_ref;
 
         void placeOrder(const YDInstrument* instr, int dir,
