@@ -9,6 +9,14 @@
 #include "../include/500/ydUtil.h"
 #include "../include/500/ydError.h"
 
+constexpr int kOrderGroup = 100;
+constexpr int kDefaultVolume = 1000;
+constexpr int kLargeVolume = 2000;
+constexpr char kStockBuyInstrumentId[] = "600001.SH";
+constexpr char kStockSellInstrumentId[] = "600000.SH";
+constexpr char kBondInstrumentId[] = "110002.SH";
+constexpr char kRepoInstrumentId[] = "204001.SH";
+
 class MyYDListener: public YDListener
 {
 private:
@@ -33,7 +41,7 @@ private:
                 inputOrder.Price = price;
                 inputOrder.OrderVolume = volume;
                 inputOrder.OrderRef = orderRef;
-                inputOrder.OrderGroupID = 100;
+                inputOrder.OrderGroupID = kOrderGroup;
                 printf("Inserting order: InstrumentID=%s, Price=%.3f, Volume=%d\n",
                        instr->InstrumentID, price, volume);
                 m_pApi->insertOrder(&inputOrder, instr);
@@ -44,7 +52,7 @@ private:
 			YDCancelOrder cancelOrder;
 			memset(&cancelOrder, 0, sizeof(cancelOrder));
 			cancelOrder.OrderRef = orderRef;
-			cancelOrder.OrderGroupID = 100;
+                        cancelOrder.OrderGroupID = kOrderGroup;
 			const YDExchange *m_pExchange = m_pApi->getExchange(0);
 			printf("Canceling order: OrderRef=%d\n", orderRef);
 			m_pApi->cancelOrder(&cancelOrder, m_pExchange);
@@ -127,48 +135,48 @@ public:
 
 		m_pApi->setRelayContext1(clientInfo, loginOption);
         
-		// 股票 买入 成交
-		m_pInstrument=m_pApi->getInstrumentByID("600001.SH");
-		placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
-					m_pInstrument->m_pMarketData->LowerLimitPrice,
-					1000, m_pApi->getNextOrderRef(100));
+                // 股票 买入 成交
+                m_pInstrument = m_pApi->getInstrumentByID(kStockBuyInstrumentId);
+                placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
+                                        m_pInstrument->m_pMarketData->LowerLimitPrice,
+                                        kDefaultVolume, m_pApi->getNextOrderRef(kOrderGroup));
 
-		// 股票 卖出 成交
-		m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
-		placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Close,
-					m_pInstrument->m_pMarketData->UpperLimitPrice,
-					1000, m_pApi->getNextOrderRef(100));
-		
-		// 股票 委托并撤单 之后改成部成部撤
-		m_pInstrument=m_pApi->getInstrumentByID("600000.SH");
-		
-		tmp_order_ref = m_pApi->getNextOrderRef(100);
-		placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
-					m_pInstrument->m_pMarketData->LowerLimitPrice,
-					2000, tmp_order_ref);
-		sleep(1);
-		cancelOrder(tmp_order_ref);
+                // 股票 卖出 成交
+                m_pInstrument = m_pApi->getInstrumentByID(kStockSellInstrumentId);
+                placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Close,
+                                        m_pInstrument->m_pMarketData->UpperLimitPrice,
+                                        kDefaultVolume, m_pApi->getNextOrderRef(kOrderGroup));
+
+                // 股票 委托并撤单 之后改成部成部撤
+                m_pInstrument = m_pApi->getInstrumentByID(kStockSellInstrumentId);
+
+                tmp_order_ref = m_pApi->getNextOrderRef(kOrderGroup);
+                placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
+                                        m_pInstrument->m_pMarketData->LowerLimitPrice,
+                                        kLargeVolume, tmp_order_ref);
+                sleep(1);
+                cancelOrder(tmp_order_ref);
 
         // 国债 买入 成交
-		m_pInstrument=m_pApi->getInstrumentByID("110002.SH");
-		placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
-			        m_pInstrument->m_pMarketData->PreSettlementPrice,
-					1000, m_pApi->getNextOrderRef(100));
-		
-		// 国债 卖出 成交
-		sleep(1);
-		m_pInstrument=m_pApi->getInstrumentByID("110002.SH");
-		placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Close,
-			        m_pInstrument->m_pMarketData->PreSettlementPrice,
-					1000, m_pApi->getNextOrderRef(100));
+                m_pInstrument = m_pApi->getInstrumentByID(kBondInstrumentId);
+                placeOrder(m_pInstrument, YD_D_Buy, YD_OF_Open,
+                                m_pInstrument->m_pMarketData->PreSettlementPrice,
+                                        kDefaultVolume, m_pApi->getNextOrderRef(kOrderGroup));
 
-		
+                // 国债 卖出 成交
+                sleep(1);
+                m_pInstrument = m_pApi->getInstrumentByID(kBondInstrumentId);
+                placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Close,
+                                m_pInstrument->m_pMarketData->PreSettlementPrice,
+                                        kDefaultVolume, m_pApi->getNextOrderRef(kOrderGroup));
 
-		// 质押式逆回购
-		m_pInstrument=m_pApi->getInstrumentByID("204001.SH");
-		placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Open,
-			        m_pInstrument->m_pMarketData->PreSettlementPrice,
-					1000, m_pApi->getNextOrderRef(100));
+
+
+                // 质押式逆回购
+                m_pInstrument = m_pApi->getInstrumentByID(kRepoInstrumentId);
+                placeOrder(m_pInstrument, YD_D_Sell, YD_OF_Open,
+                                m_pInstrument->m_pMarketData->PreSettlementPrice,
+                                        kDefaultVolume, m_pApi->getNextOrderRef(kOrderGroup));
 
 		// ETF申赎
 
