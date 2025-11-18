@@ -66,8 +66,15 @@ public:
 		for(int i = 0; i < m_pApi->getAccountCount(); i++)
 		{
 			const YDAccount *pAccount = m_pApi->getAccount(i);
-			m_pApi->alterMoney(pAccount, YD_AM_DepositTo, 10000000);
-			m_pApi->changePassword(pAccount->AccountID, "", "123");
+			const YDExtendedAccount *extAccount = m_pApi->getExtendedAccount(pAccount);
+			
+			printf("AccountID=%s\n", pAccount->AccountID);
+			printf("Usbale=%f\n", extAccount->usable());
+
+			//const YDAccount *pAccount = extAccount->m_pAccount;
+			//m_pApi->alterMoney(pAccount, YD_AM_DepositTo, 1000000000000);
+
+			//m_pApi->changePassword(pAccount->AccountID, "", "123");
 			//m_pApi->alterMoney(pAccount, YD_AM_TryWithdraw, 5000);
 			//m_pApi->alterMoney(pAccount, YD_AM_DepositTo, 10000000);
 		}

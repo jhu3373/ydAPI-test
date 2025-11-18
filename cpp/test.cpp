@@ -53,30 +53,39 @@ public:
     virtual void notifyCaughtUp(void)
 	{
 	    printf("finish caught up.\n");
-		// for(int i = 0; i < m_pApi->getInstrumentCount(); i++) {
-		// 		const YDInstrument *instrument = m_pApi->getInstrument(i);
-		// 		printf("Instrument %d: ID=%s, Ref=%d, ProductRef=%d, ExchangeRef=%d\n",
-		// 			i, instrument->InstrumentID, instrument->InstrumentRef,
-		// 			instrument->ProductRef, instrument->ExchangeRef);
-		// }
+		m_pApi->getInstrumentByID('')
+		m_pApi->subscribe()
+		printf("AccountID=%s\n", m_pApi->getMyAccount()->AccountID);
+		while(true){
+			m_pApi->recalcMarginAndPositionProfit();
+			m_pApi->recalcPositionMarketValue();
+			printf("Usable=%f\n", m_pApi->getExtendedAccount(m_pApi->getMyAccount())->usable());
+			printf("Margin=%f\n", m_pApi->getExtendedAccount(m_pApi->getMyAccount())->Margin);
+			sleep(15);
+
+		}
+			
+		//printf("Usbale=%f\n", pAccount->usable());
+
+
 	}
 
 
-	virtual void notifyOrder(const YDOrder *pOrder,const YDInstrument *pInstrument,const YDAccount *pAccount)
-	{
-		char timeStr[12];
-		printf("notifyOrder_YDOrder:Direction=%c, OffsetFlag=%c, HedgeFlag=%c, ConnectionSelectionType=%c, Price=%.2f, OrderVolume=%d, OrderRef=%d, OrderType=%c, YDOrderFlag=%c, ConnectionID=%d, RealConnectionID=%d, ErrorNo=%d, ExchangeRef=%d, OrderSysID=%lld, OrderStatus=%d, TradeVolume=%d, InsertTime=%d, OrderLocalID=%lld, InsertTimeStamp=%s, CancelTimeStamp=%s, SessionID=%d\n",
-			pOrder->Direction, pOrder->OffsetFlag, pOrder->HedgeFlag,
-			pOrder->ConnectionSelectionType, pOrder->Price,
-			pOrder->OrderVolume, pOrder->OrderRef,
-			pOrder->OrderType, pOrder->YDOrderFlag,
-			pOrder->ConnectionID, pOrder->RealConnectionID,
-			pOrder->ErrorNo, pOrder->ExchangeRef,
-			pOrder->OrderSysID, pOrder->OrderStatus,
-			pOrder->TradeVolume, pOrder->InsertTime,
-			pOrder->OrderLocalID, timeStamp2String(pOrder->InsertTimeStamp, timeStr),
-			pOrder->CancelTimeStamp, pOrder->SessionID);
-	}
+	// virtual void notifyOrder(const YDOrder *pOrder,const YDInstrument *pInstrument,const YDAccount *pAccount)
+	// {
+	// 	char timeStr[12];
+	// 	printf("notifyOrder_YDOrder:Direction=%c, OffsetFlag=%c, HedgeFlag=%c, ConnectionSelectionType=%c, Price=%.2f, OrderVolume=%d, OrderRef=%d, OrderType=%c, YDOrderFlag=%c, ConnectionID=%d, RealConnectionID=%d, ErrorNo=%d, ExchangeRef=%d, OrderSysID=%lld, OrderStatus=%d, TradeVolume=%d, InsertTime=%d, OrderLocalID=%lld, InsertTimeStamp=%s, CancelTimeStamp=%s, SessionID=%d\n",
+	// 		pOrder->Direction, pOrder->OffsetFlag, pOrder->HedgeFlag,
+	// 		pOrder->ConnectionSelectionType, pOrder->Price,
+	// 		pOrder->OrderVolume, pOrder->OrderRef,
+	// 		pOrder->OrderType, pOrder->YDOrderFlag,
+	// 		pOrder->ConnectionID, pOrder->RealConnectionID,
+	// 		pOrder->ErrorNo, pOrder->ExchangeRef,
+	// 		pOrder->OrderSysID, pOrder->OrderStatus,
+	// 		pOrder->TradeVolume, pOrder->InsertTime,
+	// 		pOrder->OrderLocalID, timeStamp2String(pOrder->InsertTimeStamp, timeStr),
+	// 		pOrder->CancelTimeStamp, pOrder->SessionID);
+	// }
 
 	virtual void notifyCombPosition(const YDCombPosition *pCombPosition,const YDCombPositionDef *pCombPositionDef,const YDAccount *pAccount)
 	{

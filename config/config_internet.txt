@@ -1,8 +1,13 @@
 TradingServerIP=118.190.175.212
 
-TradingServerPort=42600
+TradingServerPort=40600
 
 TradingProtocol=TCP
+
+#RecalcMode=subscribeOnly
+RecalcMode=subscribeOnly
+ConnectTCPMarketData=yes
+
 
 AppID=yd_dev_1.0
 AuthCode=ecbf8f06469eba63956b79705d95a603
