@@ -44,7 +44,7 @@ public:
 	{
 		if (errorNo == 0)
 		{
-			printf("change password successfully\n");
+			printf("change password successfullly\n");
 		}
 		else
 		{
