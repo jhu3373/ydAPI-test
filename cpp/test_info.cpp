@@ -1,12 +1,10 @@
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <cstring>
+#include "../include/486_75/ydApi.h"
+#include "../include/486_75/ydError.h"
 
-#include "../include/500/ydApi.h"
-#include "../include/500/ydError.h"
-#include <string.h>
-#include <filesystem>
-#include <vector>
 
 class MyYDListener: public YDListener
 {
@@ -94,6 +92,11 @@ public:
 		//printf(my_postion->Position > 0 ? "Position: %d\n" : "No position.\n", my_postion->Position);
 	}
 	
+
+	virtual void notifyEvent(int apiEvent)
+	{
+		printf("notifyEvent:%d\n", apiEvent);
+	}
 	// virtual void notifyExchangeConnectionInfo(const YDExchangeConnectionInfo *pExchangeConnectionInfo)
 	// {
 	// 	printf("notifyExchangeConnectionInfo\n");
@@ -129,22 +132,6 @@ void startMyExample(const char *configFilename,const char *username,const char *
 
 int main(int argc, char *argv[])
 {
-    std::filesystem::path configPath = "../config/";
-	std::vector<std::filesystem::directory_entry> configFiles;
-	for (const auto& entry : std::filesystem::directory_iterator(configPath))
-	{
-		if (entry.is_regular_file())
-		{
-			configFiles.push_back(entry);
-		}
-	}
-
-        printf("Available configuration files:\n");
-        for (size_t i = 0; i < configFiles.size(); ++i)
-        {
-                printf("%zu: %s\n", i + 1, configFiles[i].path().filename().string().c_str());
-        }
-
 
 	if (argc != 4)
 	{
