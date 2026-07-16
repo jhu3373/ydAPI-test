@@ -11,4 +11,5 @@ ConnectTCPMarketData=yes
 AppID=yd_client_1.0
 AuthCode=f893fd0f2a08c3c7c006e9cd10d9fb4b
 
+RelayClient=yes
 OperWay=0

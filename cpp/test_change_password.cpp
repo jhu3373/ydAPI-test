@@ -19,6 +19,14 @@ public:
 		m_username=username;
 		m_password=password;
 	}
+
+	virtual void notifyEvent(int apiEvent)
+	{
+		printf("Event:%d\n", apiEvent);
+	}
+
+
+
     virtual void notifyReadyForLogin(bool hasLoginFailed)
 	{
 		if (!m_pApi->login(m_username,m_password,NULL,NULL))

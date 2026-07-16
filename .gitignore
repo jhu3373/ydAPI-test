@@ -1,2 +1,4 @@
 .vscode/*
-cpp/log/*
+bin/*
+logs/*
+*.o

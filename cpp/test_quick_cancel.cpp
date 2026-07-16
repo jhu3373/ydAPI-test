@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "./include/486/ydApi.h"
-#include "./include/486/ydError.h"
+#include "../include/486/ydApi.h"
+#include "../include/486/ydError.h"
 #include <string.h>
 #include <sstream>
 
@@ -49,7 +49,7 @@ public:
 	{
 		printf("Caught up.\n\n");
 
-		m_pInstrument=m_pApi->getInstrumentByID("10009155");
+		m_pInstrument=m_pApi->getInstrumentByID("IC2407");
 		printf("InstrumentRef: %d\n", m_pInstrument->InstrumentRef);
 		printf("ProductRef: %d\n", m_pInstrument->ProductRef);
 		printf("ExchangeRef: %d\n", m_pInstrument->ExchangeRef);
@@ -69,11 +69,32 @@ public:
 		inputOrder.OrderRef=1;
 		inputOrder.OrderGroupID=0;
 		inputOrder.ConnectionSelectionType=YD_CS_Fixed;
-		inputOrder.ConnectionID='0';
+		inputOrder.ConnectionID=0;
 
 		m_pApi->insertOrder(&inputOrder, m_pInstrument);
 
-		//showPosition();
+		YDOrderFilter pFilter;
+		memset(&pFilter,0,sizeof(YDOrderFilter));
+		pFilter.StartTime=-1;
+		pFilter.EndTime=-1;
+		pFilter.YDOrderFlags=1<<YD_YOF_Normal;
+		pFilter.pAccount=NULL;
+		pFilter.pCombPositionDef=NULL;
+		pFilter.pExchange=NULL;
+		pFilter.pProduct=NULL;
+		pFilter.pInstrument=NULL;
+
+		YDQueryResult<YDExtendedOrder>* result = m_pApi->findOrders(&pFilter);
+
+		for(int i=0; i < result->getCount();++i){
+			const YDExtendedOrder* p = result->get(i);
+			if(!p) continue;
+
+			printf("[%d] OrderRef=%d InstrumentID=%s \n",
+				i,
+				p->OrderRef,
+				p->m_pInstrument->InstrumentID);
+		}
 
 
 		

@@ -1,6 +1,6 @@
-TradingServerIP=192.168.15.40
-TradingServerPort=36010
+TradingServerIP=192.168.15.11
+TradingServerPort=6000
 TradingProtocol=TCP
-AppID=yd_client_1.0
-AuthCode=f893fd0f2a08c3c7c006e9cd10d9fb4b
+AppID=234_234_234
+AuthCode=e97be64c19b4747d23bfc005d3f63f
 OperWay=0

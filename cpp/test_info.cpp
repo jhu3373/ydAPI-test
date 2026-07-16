@@ -1,9 +1,10 @@
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <iostream>
 #include <cstring>
-#include "../include/486_75/ydApi.h"
-#include "../include/486_75/ydError.h"
+#include "../include/500/ydApi.h"
+#include "../include/500/ydError.h"
 
 
 class MyYDListener: public YDListener
@@ -45,73 +46,46 @@ public:
 	virtual void notifyCaughtUp(void)
 	{
 		printf("Caught up.\n\n");
-		
-		
 		YDExtendedPositionFilter filter;
 		memset(&filter, 0, sizeof(YDExtendedPositionFilter));
 		filter.PositionDate = -1;
 		filter.PositionDirection = -1;
-		filter.HedgeFlag = -1;
+		filter. HedgeFlag = -1;
 
-		int count = m_pApi->findExtendedPositions(&filter, 0, nullptr);
-		printf("Found %d positions\n", count);
+	    YDQueryResult<YDExtendedPosition>* res =m_pApi->findExtendedPositions(&filter);
+		
+		for (int i = 0; i < res->getCount(); ++i) {
+			const YDExtendedPosition* p = res->get(i);
+			if (!p) continue;
 
-		const YDExtendedPosition *positions[count];
-		m_pApi->findExtendedPositions(&filter, count, positions);
-		for (int i = 0; i < count; ++i)
-		{
-			const YDExtendedPosition *position = positions[i];
-			printf("InstrumentID: %s\n", position->getInstrument()->InstrumentID);
-			printf("Position %d:\n", i + 1);
-			printf("  PositionDate: %d\n", position->PositionDate);
-			printf("  PositionDirection: %d\n", position->PositionDirection);
-			printf("  HedgeFlag: %d\n", position->HedgeFlag);
-			printf("  Position: %d\n", position->Position);
-			printf("  Margin: %.2f\n", position->Margin);
-			printf("  PositionProfit: %.2f\n", position->PositionProfit);
-			printf("  CloseProfit: %.2f\n", position->CloseProfit);
-			printf("  TotalOpenPrice: %.2f\n", position->TotalOpenPrice);
-			printf("\n");
+			printf("[%d] %s Dir=%d Hedge=%d Pos=%d\n",
+				i,
+				p->getInstrument()->InstrumentID,
+				p->PositionDirection,
+				p->HedgeFlag,
+				p->Position);
 		}
+		m_pApi->disconnect();		
 
-
-		// if (my_postion == NULL)
-		// {
-		// 	printf("No position found.\n");
-		// }
-		// else
-		// {
-		// 	printf("Position: %d\n", my_postion->Position);
-		// 	printf("Open Price: %.2f\n", my_postion->getOpenPrice());
-		// 	printf("Margin: %.2f\n", my_postion->Margin);
-		// 	printf("Position Profit: %.2f\n", my_postion->PositionProfit);
-		// 	printf("Close Profit: %.2f\n", my_postion->CloseProfit);
-		// 	printf("Total Open Price: %.2f\n", my_postion->TotalOpenPrice);
-		// }
-		//printf("PositionDate: %d\n", my_postion->PositionDate);
-		//printf(my_postion->Position > 0 ? "Position: %d\n" : "No position.\n", my_postion->Position);
 	}
-	
 
 	virtual void notifyEvent(int apiEvent)
 	{
-		printf("notifyEvent:%d\n", apiEvent);
+		printf("Event:%d", apiEvent);
 	}
-	// virtual void notifyExchangeConnectionInfo(const YDExchangeConnectionInfo *pExchangeConnectionInfo)
-	// {
-	// 	printf("notifyExchangeConnectionInfo\n");
-	// 	printf("ExchangeRef=%d, ConnectionID=%d, ConnectionStatus=%d\n",pExchangeConnectionInfo->ExchangeRef,pExchangeConnectionInfo->ConnectionID,pExchangeConnectionInfo->ConnectionStatus);
-	// 	printf("Info=%s\n",pExchangeConnectionInfo->Info);
-	// 	printf("InsertFlowControl=%s\n",pExchangeConnectionInfo->InsertFlowControl);
-	// 	printf("CancelFlowControl=%s\n",pExchangeConnectionInfo->CancelFlowControl);
-	// 	printf("MaxOnRouteRequests=%d\n",pExchangeConnectionInfo->MaxOnRouteRequests);
-	// 	printf("SystemUse1=%d\n",pExchangeConnectionInfo->SystemUse1);
-	// 	printf("SystemUse2=%d\n",pExchangeConnectionInfo->SystemUse2);
-	// 	printf("SystemUse3=%d\n",pExchangeConnectionInfo->SystemUse3);
-	// 	printf("SystemUse4=%d\n",pExchangeConnectionInfo->SystemUse4);
-	// 	printf("SystemUse5=%d\n",pExchangeConnectionInfo->SystemUse5);
-	// }
+
+	virtual void notifyTradingSegment(const YDExchange *pExchange, int segmentTime)
+	{
+		printf("\nTrading Segment: %s %d", pExchange->ExchangeID, segmentTime);
+		char buf[20];
+		memset(buf, 0, sizeof(buf));
+		m_pApi->timeID2String(segmentTime, buf);
+		printf(" (%s)", buf);
+	}
+
+
 };
+	
 
 void startMyExample(const char *configFilename,const char *username,const char *password)
 {
@@ -127,6 +101,7 @@ void startMyExample(const char *configFilename,const char *username,const char *
 		printf("can not start API\n");
 		exit(1);
 	}
+	
 
 }
 
